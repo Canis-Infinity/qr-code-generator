@@ -16,14 +16,18 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const siteUrl = "https://qr-code-generator.iistw.com";
+const siteUrl = "https://qrcg.iistw.com";
+const siteName = "QR Code 產生器";
+const ogImage = "/opengraph-image.png";
+const ogImageWidth = 1672;
+const ogImageHeight = 941;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  applicationName: "QR Code Generator",
+  applicationName: siteName,
   title: {
-    default: "QR Code Generator | 純前端 QR Code 產生器",
-    template: "%s | QR Code Generator",
+    default: siteName,
+    template: `%s | ${siteName}`,
   },
   description:
     "純前端 QR Code 產生器，支援網址、文字、Wi-Fi、Email、Logo、背景、Shape、邊框、容錯率與 PNG/JPG/SVG/WEBP 下載。",
@@ -44,24 +48,32 @@ export const metadata: Metadata = {
     type: "website",
     locale: "zh_TW",
     url: "/",
-    siteName: "QR Code Generator",
-    title: "QR Code Generator | 純前端 QR Code 產生器",
+    siteName,
+    title: siteName,
     description:
       "不存資料、不碰 DB，直接在瀏覽器產生可自訂 Logo、背景、Shape、外框與容錯率的 QR Code。",
     images: [
       {
-        url: "/opengraph-image.png",
-        width: 1280,
-        height: 720,
-        alt: "QR Code Generator preview",
+        url: ogImage,
+        width: ogImageWidth,
+        height: ogImageHeight,
+        type: "image/png",
+        alt: siteName,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "QR Code Generator",
+    title: siteName,
     description: "純前端 QR Code 產生器，支援多格式下載與完整視覺自訂。",
-    images: ["/opengraph-image.png"],
+    images: [
+      {
+        url: ogImage,
+        width: ogImageWidth,
+        height: ogImageHeight,
+        alt: siteName,
+      },
+    ],
   },
   robots: {
     index: true,

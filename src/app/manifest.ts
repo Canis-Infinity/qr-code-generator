@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "QR Code Generator",
-    short_name: "QR Generator",
+    name: "QR Code 產生器",
+    short_name: "QR Code",
     description:
       "純前端 QR Code 產生器，支援 Logo、背景、Shape、邊框、容錯率與多格式下載。",
     id: "/",

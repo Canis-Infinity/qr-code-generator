@@ -6,6 +6,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://qr-code-generator.iistw.com/sitemap.xml",
+    sitemap: "https://qrcg.iistw.com/sitemap.xml",
   };
 }

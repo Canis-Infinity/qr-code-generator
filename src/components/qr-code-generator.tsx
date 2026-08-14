@@ -650,7 +650,7 @@ export function QrCodeGenerator() {
               </div>
               <div>
                 <h1 className="text-2xl font-semibold tracking-tight md:text-3xl">
-                  QR Code Generator
+                  QR Code 產生器
                 </h1>
                 <p className="mt-1 max-w-2xl text-sm text-muted-foreground">
                   產生網址、文字、Wi-Fi、Email QR Code，支援
