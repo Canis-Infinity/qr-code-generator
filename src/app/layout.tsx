@@ -17,13 +17,14 @@ const geistMono = Geist_Mono({
 });
 
 const siteUrl = "https://qrcg.iistw.com";
+const siteOrigin = new URL(siteUrl);
 const siteName = "QR Code 產生器";
-const ogImage = "/opengraph-image.png";
+const ogImage = new URL("/opengraph-image.png", siteOrigin);
 const ogImageWidth = 1672;
 const ogImageHeight = 941;
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: siteOrigin,
   applicationName: siteName,
   title: {
     default: siteName,
@@ -42,12 +43,12 @@ export const metadata: Metadata = {
   creator: "Canis",
   publisher: "Canis",
   alternates: {
-    canonical: "/",
+    canonical: siteOrigin,
   },
   openGraph: {
     type: "website",
     locale: "zh_TW",
-    url: "/",
+    url: siteOrigin,
     siteName,
     title: siteName,
     description:
