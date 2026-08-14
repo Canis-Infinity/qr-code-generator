@@ -1,0 +1,21 @@
+services:
+  qr-code-generator:
+    image: node:24-alpine
+    container_name: qr-code-generator
+    working_dir: /app
+    environment:
+      NODE_ENV: production
+      NEXT_TELEMETRY_DISABLED: 1
+      PORT: 6010
+    volumes:
+      - ./:/app
+      - qr_code_generator_node_modules:/app/node_modules
+      - qr_code_generator_next:/app/.next
+    ports:
+      - "6010:6010"
+    command: sh -c "if [ -f package-lock.json ]; then npm ci --include=dev; else npm install --include=dev; fi && npm run build && npm prune --omit=dev && npm start"
+    restart: unless-stopped
+
+volumes:
+  qr_code_generator_node_modules:
+  qr_code_generator_next:

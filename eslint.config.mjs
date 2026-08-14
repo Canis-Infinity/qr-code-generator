@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    "src/components/ui/color-picker.tsx",
+    "src/components/visually-hidden-input.tsx",
+    "src/lib/compose-refs.ts",
   ]),
 ]);
 

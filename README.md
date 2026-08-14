@@ -1,36 +1,59 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# QR Code Generator
 
-## Getting Started
+純前端 QR Code 產生器。資料只存在瀏覽器狀態中，不上傳、不寫入後端，也不存資料。
 
-First, run the development server:
+## Tech Stack
+
+- Next.js App Router
+- Tailwind CSS v4
+- shadcn/ui Base UI components
+- Zod
+- lucide-react
+- qr-code-styling
+- Prettier
+
+## Features
+
+- 支援網址、文字、Wi-Fi、Email QR Code
+- 可加入說明文字並調整文字大小與顏色
+- 可設定背景色、透明背景與前景漸層
+- 可調整 QR dots、定位角、定位中心與整體外型
+- 可上傳 png、jpg、svg Logo，或使用 lucide-react icon + keyword 搜尋
+- 可設定邊框樣式與邊框顏色
+- 可調整容錯率 L / M / Q / H
+- 可下載 PNG、JPG、SVG、WEBP
+- 內建 Empty、Skeleton、Toast、404、5XX、SEO metadata、robots、sitemap、manifest 與 OG 圖
+
+## Development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+預設開發網址：
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```text
+http://localhost:6010
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Docker Compose
 
-## Learn More
+和 `frontend` 一樣，可以直接用 Docker Compose 建置並啟動 production server：
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+docker compose up -d --force-recreate
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+啟動後開啟：
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```text
+http://localhost:6010
+```
 
-## Deploy on Vercel
+## Validation
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm run lint
+npm run build
+```
