@@ -17,14 +17,12 @@ const geistMono = Geist_Mono({
 });
 
 const siteUrl = "https://qrcg.iistw.com";
-const siteOrigin = new URL(siteUrl);
 const siteName = "QR Code 產生器";
-const ogImage = new URL("/opengraph-image.png", siteOrigin);
 const ogImageWidth = 1672;
 const ogImageHeight = 941;
 
 export const metadata: Metadata = {
-  metadataBase: siteOrigin,
+  metadataBase: new URL(siteUrl),
   applicationName: siteName,
   title: {
     default: siteName,
@@ -43,19 +41,19 @@ export const metadata: Metadata = {
   creator: "Canis",
   publisher: "Canis",
   alternates: {
-    canonical: siteOrigin,
+    canonical: siteUrl,
   },
   openGraph: {
     type: "website",
     locale: "zh_TW",
-    url: siteOrigin,
+    url: siteUrl,
     siteName,
     title: siteName,
     description:
       "不存資料、不碰 DB，直接在瀏覽器產生可自訂 Logo、背景、Shape、外框與容錯率的 QR Code。",
     images: [
       {
-        url: ogImage,
+        url: "/og.png",
         width: ogImageWidth,
         height: ogImageHeight,
         type: "image/png",
@@ -69,7 +67,7 @@ export const metadata: Metadata = {
     description: "純前端 QR Code 產生器，支援多格式下載與完整視覺自訂。",
     images: [
       {
-        url: ogImage,
+        url: "/og.png",
         width: ogImageWidth,
         height: ogImageHeight,
         alt: siteName,
