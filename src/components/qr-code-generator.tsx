@@ -320,6 +320,38 @@ const initialFormState: FormState = {
   emailBody: "",
 };
 
+const apiBaseUrl =
+  process.env.NEXT_PUBLIC_API_BASE_URL?.replace(/\/$/, "") ??
+  "https://api.iistw.com";
+const downloadUsageEndpoint = `${apiBaseUrl}/api/qr-code-generator/downloads`;
+
+function hashString(value: string) {
+  let hash = 2166136261;
+
+  for (let index = 0; index < value.length; index += 1) {
+    hash ^= value.charCodeAt(index);
+    hash = Math.imul(hash, 16777619);
+  }
+
+  return (hash >>> 0).toString(36);
+}
+
+function parseDownloadUsageCount(result: unknown) {
+  if (
+    typeof result !== "object" ||
+    result === null ||
+    !("data" in result) ||
+    typeof result.data !== "object" ||
+    result.data === null ||
+    !("count" in result.data) ||
+    typeof result.data.count !== "number"
+  ) {
+    return null;
+  }
+
+  return result.data.count;
+}
+
 export function QrCodeGenerator() {
   const previewRef = React.useRef<HTMLDivElement>(null);
   const hiddenLogoRef = React.useRef<HTMLDivElement>(null);
@@ -354,6 +386,7 @@ export function QrCodeGenerator() {
   const [errorCorrection, setErrorCorrection] =
     React.useState<ErrorCorrection>("Q");
   const [downloadType, setDownloadType] = React.useState<DownloadType>("png");
+  const [downloadUsageCount, setDownloadUsageCount] = React.useState(0);
 
   const payloadResult = React.useMemo(
     () => validatePayload(contentType, form),
@@ -368,6 +401,61 @@ export function QrCodeGenerator() {
   const SelectedLogoIcon = selectedLogo.icon;
   const activeLogoData =
     logoDataUrl ?? (logoKey === "none" ? undefined : undefined);
+  const downloadItemKey = React.useMemo(
+    () =>
+      hashString(
+        JSON.stringify({
+          contentType,
+          payload,
+          caption: caption.trim(),
+          captionSize,
+          captionColorEnabled,
+          captionColor,
+          foreground,
+          background,
+          transparentBackground,
+          gradientEnabled,
+          gradientEnd,
+          dotType,
+          cornerSquare,
+          cornerDot,
+          shape,
+          logoKey,
+          logo: activeLogoData ? hashString(activeLogoData) : null,
+          logoSize,
+          hideLogoBackground,
+          frame,
+          frameColorEnabled,
+          frameColor,
+          errorCorrection,
+        }),
+      ),
+    [
+      activeLogoData,
+      background,
+      caption,
+      captionColor,
+      captionColorEnabled,
+      captionSize,
+      contentType,
+      cornerDot,
+      cornerSquare,
+      dotType,
+      errorCorrection,
+      foreground,
+      frame,
+      frameColor,
+      frameColorEnabled,
+      gradientEnabled,
+      gradientEnd,
+      hideLogoBackground,
+      logoKey,
+      logoSize,
+      payload,
+      shape,
+      transparentBackground,
+    ],
+  );
 
   React.useEffect(() => {
     let cancelled = false;
@@ -391,6 +479,32 @@ export function QrCodeGenerator() {
     return () => {
       cancelled = true;
     };
+  }, []);
+
+  React.useEffect(() => {
+    const controller = new AbortController();
+
+    async function loadDownloadUsageCount() {
+      try {
+        const response = await fetch(downloadUsageEndpoint, {
+          signal: controller.signal,
+        });
+        if (!response.ok) return;
+
+        const result: unknown = await response.json();
+        const count = parseDownloadUsageCount(result);
+
+        if (count !== null) setDownloadUsageCount(count);
+      } catch (error) {
+        if (!(error instanceof DOMException && error.name === "AbortError")) {
+          console.error(error);
+        }
+      }
+    }
+
+    void loadDownloadUsageCount();
+
+    return () => controller.abort();
   }, []);
 
   React.useEffect(() => {
@@ -470,6 +584,24 @@ export function QrCodeGenerator() {
     value: FormState[Key],
   ) {
     setForm((current) => ({ ...current, [key]: value }));
+  }
+
+  async function recordDownloadUsage(itemKey: string) {
+    try {
+      const response = await fetch(downloadUsageEndpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ itemKey }),
+      });
+      if (!response.ok) return;
+
+      const result: unknown = await response.json();
+      const count = parseDownloadUsageCount(result);
+
+      if (count !== null) setDownloadUsageCount(count);
+    } catch (error) {
+      console.error(error);
+    }
   }
 
   function resetDesign() {
@@ -613,6 +745,7 @@ export function QrCodeGenerator() {
         title: "下載已開始",
         description: `已輸出 ${downloadType.toUpperCase()} 檔案。`,
       });
+      void recordDownloadUsage(downloadItemKey);
     } catch (error) {
       toast.add({
         type: "error",
@@ -1282,6 +1415,7 @@ export function QrCodeGenerator() {
         >
           Infinity 資訊
         </a>
+        <span>・使用次數 {downloadUsageCount}</span>
       </footer>
 
       <div
