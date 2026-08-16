@@ -320,10 +320,8 @@ const initialFormState: FormState = {
   emailBody: "",
 };
 
-const apiBaseUrl =
-  process.env.NEXT_PUBLIC_API_BASE_URL?.replace(/\/$/, "") ??
-  "https://api.iistw.com";
-const downloadUsageEndpoint = `${apiBaseUrl}/api/qr-code-generator/downloads`;
+const downloadUsageEndpoint = "/api/downloads";
+const downloadUsageCountFormatter = new Intl.NumberFormat("en-US");
 
 function hashString(value: string) {
   let hash = 2166136261;
@@ -1415,7 +1413,9 @@ export function QrCodeGenerator() {
         >
           Infinity 資訊
         </a>
-        <span>・使用次數 {downloadUsageCount}</span>
+        <span>
+          ・使用次數 {downloadUsageCountFormatter.format(downloadUsageCount)}
+        </span>
       </footer>
 
       <div
