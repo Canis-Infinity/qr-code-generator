@@ -378,7 +378,7 @@ export function QrCodeGenerator() {
   const [uploadedLogoName, setUploadedLogoName] = React.useState("");
   const [logoSize, setLogoSize] = React.useState(34);
   const [hideLogoBackground, setHideLogoBackground] = React.useState(true);
-  const [frame, setFrame] = React.useState<FrameType>("soft-card");
+  const [frame, setFrame] = React.useState<FrameType>("none");
   const [frameColorEnabled, setFrameColorEnabled] = React.useState(false);
   const [frameColor, setFrameColor] = React.useState("#111827");
   const [errorCorrection, setErrorCorrection] =
@@ -617,7 +617,7 @@ export function QrCodeGenerator() {
     setLogoDataUrl(null);
     setUploadedLogoName("");
     setLogoKeyword("");
-    setFrame("soft-card");
+    setFrame("none");
     setErrorCorrection("Q");
     toast.add({
       type: "info",
