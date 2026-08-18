@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import {
+  ArrowUp,
   BadgeInfo,
   BadgeCheck,
   Binary,
@@ -9,6 +10,7 @@ import {
   BriefcaseBusiness,
   Circle,
   CircleOff,
+  Coffee,
   Download,
   FileImage,
   Globe,
@@ -142,6 +144,7 @@ type LogoKey =
 
 const urlSchema = z.url("請確認內容格式");
 const emailSchema = z.email("請確認內容格式");
+const buyMeACoffeeUrl = "https://www.buymeacoffee.com/iistw22788";
 
 const logoOptions: Array<{ key: LogoKey; keyword: string; icon: LucideIcon }> =
   [
@@ -385,6 +388,7 @@ export function QrCodeGenerator() {
     React.useState<ErrorCorrection>("Q");
   const [downloadType, setDownloadType] = React.useState<DownloadType>("png");
   const [downloadUsageCount, setDownloadUsageCount] = React.useState(0);
+  const [showScrollToTop, setShowScrollToTop] = React.useState(false);
 
   const payloadResult = React.useMemo(
     () => validatePayload(contentType, form),
@@ -506,6 +510,20 @@ export function QrCodeGenerator() {
   }, []);
 
   React.useEffect(() => {
+    function updateScrollToTopVisibility() {
+      setShowScrollToTop(window.scrollY > 480);
+    }
+
+    updateScrollToTopVisibility();
+    window.addEventListener("scroll", updateScrollToTopVisibility, {
+      passive: true,
+    });
+
+    return () =>
+      window.removeEventListener("scroll", updateScrollToTopVisibility);
+  }, []);
+
+  React.useEffect(() => {
     if (!hiddenLogoRef.current || logoKey === "none" || logoDataUrl) return;
     const svg = hiddenLogoRef.current.querySelector("svg");
     if (!svg) return;
@@ -603,7 +621,12 @@ export function QrCodeGenerator() {
   }
 
   function resetDesign() {
+    setContentType("url");
+    setForm(initialFormState);
     setCaption("");
+    setCaptionSize(100);
+    setCaptionColorEnabled(false);
+    setCaptionColor("#111827");
     setForeground("#111827");
     setBackground("#ffffff");
     setTransparentBackground(false);
@@ -617,12 +640,17 @@ export function QrCodeGenerator() {
     setLogoDataUrl(null);
     setUploadedLogoName("");
     setLogoKeyword("");
+    setLogoSize(34);
+    setHideLogoBackground(true);
     setFrame("none");
+    setFrameColorEnabled(false);
+    setFrameColor("#111827");
     setErrorCorrection("Q");
+    setDownloadType("png");
     toast.add({
       type: "info",
-      title: "已還原設計",
-      description: "QR Code 的外觀設定已回到預設值。",
+      title: "已重設",
+      description: "內容與 QR Code 外觀設定已回到預設值。",
     });
   }
 
@@ -1403,20 +1431,71 @@ export function QrCodeGenerator() {
         </aside>
       </div>
 
-      <footer className="mx-auto flex w-full max-w-7xl justify-center gap-1 px-4 pb-8 text-sm text-muted-foreground lg:px-8">
-        <span>© 2026</span>
-        <a
-          href="https://iistw.con"
-          target="_blank"
-          rel="noreferrer"
-          className="underline-offset-4 hover:text-foreground hover:underline"
-        >
-          Infinity 資訊
-        </a>
-        <span>
-          ・使用次數 {downloadUsageCountFormatter.format(downloadUsageCount)}
-        </span>
+      <footer className="mx-auto w-full max-w-7xl px-4 pb-8 lg:px-8">
+        <div className="border-t border-slate-300/80 py-6">
+          <section
+            className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"
+            aria-labelledby="support-title"
+          >
+            <div>
+              <h2 id="support-title" className="font-semibold text-foreground">
+                支持這個工具
+              </h2>
+              <p className="mt-1 text-sm text-muted-foreground">
+                覺得 QR Code 產生器實用，可以請我喝杯咖啡。
+              </p>
+            </div>
+            <Button
+              render={
+                <a
+                  href={buyMeACoffeeUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                />
+              }
+              className="w-fit bg-[#BD5FFF] text-white hover:bg-[#a94fed]"
+            >
+              <Coffee />
+              Buy Me a Coffee
+            </Button>
+          </section>
+
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-1 border-t border-slate-200 pt-4 text-sm text-muted-foreground">
+            <span>© 2026</span>
+            <a
+              href="https://iistw.com"
+              target="_blank"
+              rel="noreferrer"
+              className="underline-offset-4 hover:text-foreground hover:underline"
+            >
+              Infinity 資訊
+            </a>
+            <span>
+              ・使用次數 {downloadUsageCountFormatter.format(downloadUsageCount)}
+            </span>
+          </div>
+        </div>
       </footer>
+
+      {showScrollToTop ? (
+        <Tooltip>
+          <TooltipTrigger
+            render={
+              <Button
+                type="button"
+                size="icon-lg"
+                variant="outline"
+                className="fixed right-4 bottom-4 z-50 bg-white shadow-md sm:right-6 sm:bottom-6"
+                aria-label="回到頁面頂端"
+                onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+              />
+            }
+          >
+            <ArrowUp />
+          </TooltipTrigger>
+          <TooltipContent side="left">回到頂端</TooltipContent>
+        </Tooltip>
+      ) : null}
 
       <div
         className="pointer-events-none fixed -left-[999px] -top-[999px]"
