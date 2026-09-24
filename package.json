@@ -6,7 +6,9 @@
     "dev": "next dev -p 6010",
     "build": "next build",
     "start": "next start -p 6010",
-    "lint": "eslint"
+    "lint": "eslint",
+    "build:offline": "node scripts/build-offline.mjs",
+    "prebuild": "npm run build:offline"
   },
   "dependencies": {
     "@base-ui/react": "^1.7.0",
@@ -27,8 +29,10 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "esbuild": "^0.28.2",
     "eslint": "^9",
     "eslint-config-next": "16.3.4",
+    "postcss": "^8.5.28",
     "prettier": "^3.9.6",
     "tailwindcss": "^4",
     "typescript": "^5"
