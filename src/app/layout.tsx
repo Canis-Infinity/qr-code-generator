@@ -1,3 +1,4 @@
+import { ServiceWorkerRegistration } from "@/components/service-worker-registration";
 import type { Metadata, Viewport } from "next";
 import { Geist_Mono, Noto_Sans_TC } from "next/font/google";
 
@@ -101,6 +102,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistMono.variable} ${notoSansTc.variable} h-full scroll-smooth antialiased`}
     >
       <body className="flex min-h-full flex-col">
+        <ServiceWorkerRegistration />
         <Toaster>
           <TooltipProvider>{children}</TooltipProvider>
         </Toaster>
