@@ -103,9 +103,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="flex min-h-full flex-col">
         <ServiceWorkerRegistration />
-        <Toaster>
-          <TooltipProvider>{children}</TooltipProvider>
-        </Toaster>
+        <TooltipProvider>{children}</TooltipProvider>
+        <Toaster />
       </body>
     </html>
   );
